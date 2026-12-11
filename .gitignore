@@ -221,3 +221,25 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded and generated files
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+encrypted_storage/*
+!encrypted_storage/.gitkeep
+
+# Environment variables
+.env
+.env.*
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
