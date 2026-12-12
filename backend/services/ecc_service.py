@@ -54,3 +54,28 @@ def derive_shared_secret(private_key, peer_public_key):
     )
 
     return shared_secret
+
+
+def serialize_private_key(private_key):
+    """
+    Convert an ECC private key into unencrypted PEM format.
+    For local development only.
+    """
+
+    return private_key.private_bytes(
+        encoding=serialization.Encoding.PEM,
+        format=serialization.PrivateFormat.PKCS8,
+        encryption_algorithm=serialization.NoEncryption()
+    )
+
+
+def load_private_key(private_key_pem):
+    """
+    Load an ECC private key from PEM format.
+    """
+
+    return serialization.load_pem_private_key(
+        private_key_pem,
+        password=None
+    )
+
