@@ -243,3 +243,14 @@ encrypted_storage/*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Machine learning generated files
+ml/models/*.pkl
+ml/models/prediction_results.csv
+
+# Dataset files
+datasets/*.csv

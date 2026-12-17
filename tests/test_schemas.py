@@ -18,12 +18,16 @@ def test_encrypt_request():
 
 def test_encrypt_response():
     response = EncryptResponse(
+        record_id="sample-record-id",
         ciphertext="encrypted_data",
         nonce="sample_nonce",
         sender_public_key="sample_public_key"
     )
-    assert response.ciphertext == "encrypted_data"
 
+    assert response.record_id == "sample-record-id"
+    assert response.ciphertext == "encrypted_data"
+    assert response.nonce == "sample_nonce"
+    assert response.sender_public_key == "sample_public_key"
 
 def test_decrypt_request():
     request = DecryptRequest(

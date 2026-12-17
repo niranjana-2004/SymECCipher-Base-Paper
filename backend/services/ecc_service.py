@@ -1,7 +1,7 @@
 
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives import serialization
-
+import hashlib
 
 def generate_ecc_key_pair():
     """
@@ -42,10 +42,7 @@ def load_public_key(public_key_pem):
 
 def derive_shared_secret(private_key, peer_public_key):
     """
-    Derive a shared secret using Elliptic Curve Diffie-Hellman (ECDH).
-
-    The private key belongs to the current party.
-    The peer public key belongs to the other party.
+    Derive an AES-256 key using ECDH and SHA-256.
     """
 
     shared_secret = private_key.exchange(
@@ -53,7 +50,9 @@ def derive_shared_secret(private_key, peer_public_key):
         peer_public_key
     )
 
-    return shared_secret
+    aes_key = hashlib.sha256(shared_secret).digest()
+
+    return aes_key
 
 
 def serialize_private_key(private_key):
